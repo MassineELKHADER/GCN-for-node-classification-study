@@ -1,0 +1,60 @@
+seed: 42
+dataset:
+  name: amazon-computers
+  root: data
+  normalize_features: true
+  make_undirected: true
+  split:
+    strategy: per_class
+    train_ratio: 0.6
+    val_ratio: 0.2
+    test_ratio: 0.2
+    train_examples: null
+    val_examples: null
+    test_examples: null
+    num_train_per_class: 20
+    num_val: 1000
+    num_test: null
+    label_budget: null
+training:
+  optimizer: adam
+  epochs: 200
+  lr: 0.01
+  weight_decay: 0.0005
+  momentum: 0.9
+  grad_clip_norm: null
+  early_stopping_metric: f1_macro
+  log_every: 1
+model:
+  name: gcn
+  hidden_dim: 64
+  num_layers: 4
+  dropout: 0.5
+analysis:
+  track_embedding_variance: true
+name: gcn_amazon_computers_khop_max3
+group: rewiring
+rewiring:
+  enabled: true
+  method: khop
+  k: 2
+  max_added_per_node: 3
+  remove_pct: 0.1
+  add_pct: 0.1
+wandb:
+  enabled: true
+  project: gcn-node-classification
+  entity: null
+  group: rewiring
+  tags:
+  - gcn
+  - rewiring
+  - khop
+  - amazon-computers
+outputs:
+  dir: results/config_test/gcn/amazon-computers/khop_sweep
+  save_run_results: true
+  save_resolved_config: true
+  save_summary: true
+  save_checkpoint: false
+  checkpoint_dir: results/checkpoints/config_test/gcn/amazon-computers

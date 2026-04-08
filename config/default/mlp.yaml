@@ -1,0 +1,65 @@
+name: mlp_cora_default
+group: baselines
+seed: 42
+
+dataset:
+  name: cora
+  root: data
+  normalize_features: true
+  make_undirected: true
+  split:
+    strategy: auto
+    train_ratio: 0.6
+    val_ratio: 0.2
+    test_ratio: 0.2
+    train_examples: null
+    val_examples: null
+    test_examples: null
+    num_train_per_class: 20
+    num_val: 500
+    num_test: null
+    label_budget: null
+
+training:
+  optimizer: adam
+  epochs: 200
+  lr: 0.01
+  weight_decay: 5.0e-4
+  momentum: 0.9
+  grad_clip_norm: null
+  early_stopping_metric: f1_macro
+  log_every: 1
+
+model:
+  name: mlp
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.5
+
+rewiring:
+  enabled: false
+  method: none
+  k: 2
+  max_added_per_node: null
+  remove_pct: 0.1
+  add_pct: 0.1
+
+analysis:
+  track_embedding_variance: false
+
+wandb:
+  enabled: true
+  project: gcn-node-classification
+  entity: null
+  group: baselines
+  tags:
+    - mlp
+    - baseline
+
+outputs:
+  dir: results/runs
+  save_run_results: true
+  save_resolved_config: true
+  save_summary: true
+  save_checkpoint: true
+  checkpoint_dir: results/checkpoints

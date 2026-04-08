@@ -1,0 +1,46 @@
+# ── Environment & secrets ─────────────────────────────────────────────────────
+.env
+*.env
+
+# ── Data (auto-downloaded by PyG) ─────────────────────────────────────────────
+data/
+
+# ── Experiment outputs ────────────────────────────────────────────────────────
+wandb/
+*.log
+results/
+checkpoints/
+
+# ── Model checkpoints ────────────────────────────────────────────────────────
+*.pt
+*.pth
+*.ckpt
+
+# ── Sensitive / large binary files ────────────────────────────────────────────
+*.pdf
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+Miniconda3-latest-Linux-x86_64.sh
+.claude
